@@ -1,16 +1,20 @@
-const CACHE_NAME = "badminton-play-v8";
+const CACHE_NAME = "badminton-play-v9";
 const appUrl = (path = "") => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [
   appUrl(),
   appUrl("index.html"),
-  appUrl("manifest.webmanifest"),
+  appUrl("manifest.webmanifest?v=9"),
   appUrl("assets/index-v8.js"),
   appUrl("assets/index-8MUQfGE8.css"),
   appUrl("assets/mobile-ux-v8.css"),
-  appUrl("icons/app-icon.svg"),
-  appUrl("icons/app-icon-180.png"),
-  appUrl("icons/app-icon-192.png"),
-  appUrl("icons/app-icon-512.png"),
+  appUrl("icons/favicon-16.png?v=9"),
+  appUrl("icons/favicon-32.png?v=9"),
+  appUrl("icons/apple-touch-icon.png?v=9"),
+  appUrl("icons/apple-touch-icon-167.png?v=9"),
+  appUrl("icons/apple-touch-icon-152.png?v=9"),
+  appUrl("icons/apple-touch-icon-120.png?v=9"),
+  appUrl("icons/app-icon-192.png?v=9"),
+  appUrl("icons/app-icon-512.png?v=9"),
 ];
 
 self.addEventListener("install", (event) => {
