@@ -1,9 +1,12 @@
-const CACHE_NAME = "badminton-play-v6";
+const CACHE_NAME = "badminton-play-v8";
 const appUrl = (path = "") => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [
   appUrl(),
   appUrl("index.html"),
   appUrl("manifest.webmanifest"),
+  appUrl("assets/index-v8.js"),
+  appUrl("assets/index-8MUQfGE8.css"),
+  appUrl("assets/mobile-ux-v8.css"),
   appUrl("icons/app-icon.svg"),
   appUrl("icons/app-icon-180.png"),
   appUrl("icons/app-icon-192.png"),

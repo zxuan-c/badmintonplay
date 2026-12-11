@@ -1,0 +1,553 @@
+/* Mobile UX fixes v7 */
+
+.text-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+}
+
+.welcome-shell {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.welcome h1,
+.result-note,
+.local-note {
+  text-wrap: balance;
+}
+
+/* Prevent validation error from shifting the submit button */
+.add-player-form {
+  align-items: start;
+}
+
+.add-player-form .field {
+  display: contents;
+}
+
+.add-player-form label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.add-player-form input {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.add-player-form > .button {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: stretch;
+}
+
+.add-player-form .field-error {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 0.82rem;
+}
+
+/* Scrollable list containers instead of clipping with overflow: hidden */
+.content-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content-panel > .section-heading,
+.content-panel > .add-player-form {
+  flex: 0 0 auto;
+}
+
+.roster-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-content: start;
+  padding-bottom: 16px;
+}
+
+.roster-list .empty-state {
+  grid-column: 1 / -1;
+}
+
+.player-select {
+  height: auto;
+  padding-right: 36px;
+}
+
+.player-select strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.player-select-grid {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-content: start;
+  grid-auto-rows: auto;
+  padding-bottom: 12px;
+}
+
+.result-panel {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Horizontal scrollable waiting strip so names and empty message never clip */
+.waiting-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.waiting-list::-webkit-scrollbar {
+  display: none;
+}
+
+.waiting-list > span {
+  flex: 0 0 auto;
+  min-width: max-content;
+  overflow: visible;
+  padding: 3px 10px 3px 8px;
+  white-space: nowrap;
+}
+
+.waiting-list small {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Scrollable player manager side sheet + footer for End Session */
+.player-groups {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.sheet-bottom {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sheet-bottom .late-join {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 10px;
+  max-height: 22dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet-footer {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sheet-footer .button {
+  min-height: 44px;
+}
+
+/* Scrollable summary dialog for large sessions */
+.dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.summary-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.summary-list span {
+  align-items: center;
+}
+
+.summary-list strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Toast never blocks taps and avoids overlapping sheet/dialog headers */
+.toast {
+  top: calc(var(--safe-top) + 64px);
+  pointer-events: none;
+}
+
+@media (orientation: portrait), (max-width: 640px) {
+  .welcome h1 {
+    font-size: clamp(2rem, 8.8vw, 3.2rem);
+    line-height: 1.12;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+  }
+
+  .local-note {
+    font-size: 0.84rem;
+  }
+
+  /* Keep End Session accessible in mobile portrait header */
+  .game-header {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 4px 10px;
+  }
+
+  .round-label {
+    justify-self: start;
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .game-header-actions {
+    gap: 4px;
+  }
+
+  .header-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .header-button.muted {
+    display: inline-flex;
+    color: var(--danger);
+  }
+
+  /* Fix broken half-width scoreboard grid: place teams side-by-side on row 1, controls full-width on row 2 */
+  .scoreboard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px max(var(--page-gutter), var(--safe-right)) 8px max(var(--page-gutter), var(--safe-left));
+  }
+
+  .scoreboard .team-panel.left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .scoreboard .team-panel.right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .scoreboard .score-controls {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .score-add-button {
+    padding: 14px 8px 10px;
+  }
+
+  .team-names {
+    margin-top: 6px;
+    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  }
+
+  .score {
+    margin: 10px 0;
+    font-size: clamp(4.6rem, 20vw, 7.2rem);
+  }
+
+  .score-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .decrease-button {
+    min-height: 46px;
+  }
+
+  .status-chip,
+  .swap-button,
+  .undo-button {
+    min-height: 46px;
+    font-size: 0.78rem;
+  }
+
+  /* Waiting strip: readable text, horizontal scroll, no 4-col clipping */
+  .waiting-strip {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    min-height: 62px;
+    gap: 10px;
+    margin-bottom: 0;
+    padding: 8px 12px;
+  }
+
+  .waiting-list {
+    display: flex;
+    gap: 8px;
+  }
+
+  .waiting-list > span {
+    font-size: 0.82rem;
+  }
+
+  .waiting-list small {
+    font-size: 0.75rem;
+  }
+
+  /* Roster list: single column with roomy touch targets */
+  .roster-list {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .roster-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 58px;
+    padding: 7px 0;
+  }
+
+  .roster-row .avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+  }
+
+  .roster-row strong {
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+  }
+
+  .roster-row .inline-input {
+    height: 44px;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  .roster-row .row-actions {
+    gap: 8px;
+  }
+
+  .roster-row .small-action {
+    min-height: 42px;
+    min-width: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--mist);
+    font-size: 0.82rem;
+  }
+
+  .roster-row .small-action.primary-text {
+    background: var(--forest-100);
+  }
+
+  .roster-row .small-action.danger {
+    background: #fbeae8;
+  }
+
+  /* Select participants: 2-col scrollable grid with comfortable height */
+  .section-heading .small-action {
+    min-height: 42px;
+    padding: 0 10px;
+    font-size: 0.86rem;
+  }
+
+  .player-select-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 10px;
+  }
+
+  .player-select {
+    min-height: 62px;
+    gap: 10px;
+    padding: 12px 34px 12px 12px;
+  }
+
+  .player-select .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.88rem;
+  }
+
+  .player-select strong {
+    font-size: 0.96rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .checkmark {
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Player manager side sheet: single column, show stats, roomy buttons */
+  .side-sheet {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .sheet-header {
+    padding-bottom: 12px;
+  }
+
+  .player-group {
+    grid-template-columns: 1fr;
+    margin-top: 14px;
+    column-gap: 0;
+  }
+
+  .manager-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 54px;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .manager-player small {
+    display: block;
+    font-size: 0.78rem;
+  }
+
+  .manager-row .row-actions {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .manager-row .small-action {
+    min-height: 40px;
+    min-width: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--mist);
+    font-size: 0.82rem;
+  }
+
+  .manager-row .small-action.primary-text {
+    background: var(--forest-100);
+  }
+
+  .manager-row .small-action.danger {
+    background: #fbeae8;
+  }
+
+  .manager-row .small-action.warning {
+    background: #fff0cf;
+  }
+
+  .late-list {
+    gap: 8px;
+  }
+
+  .late-list button {
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 0.84rem;
+  }
+
+  .sheet-footer .button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* Match result buttons */
+  .result-actions {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .result-actions .button {
+    min-height: 46px;
+    padding-inline: 10px;
+    font-size: 0.84rem;
+  }
+
+  .result-actions .button.primary {
+    min-height: 50px;
+    font-size: 0.96rem;
+  }
+
+  .summary-list span {
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .game-header {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .game-header-actions {
+    gap: 2px;
+  }
+
+  .header-button {
+    padding: 0 6px;
+    font-size: 0.76rem;
+  }
+
+  .round-label {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .header-button {
+    padding: 0 4px;
+    font-size: 0.72rem;
+  }
+
+  .round-label {
+    font-size: 0.84rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .waiting-list {
+    display: flex;
+    gap: 10px;
+  }
+}
